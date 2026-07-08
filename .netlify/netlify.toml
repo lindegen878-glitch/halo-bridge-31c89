@@ -1,0 +1,47 @@
+functionsDirectory = "C:\\Users\\DELL\\Documents\\梦省课题\\halo-bridge\\netlify\\functions"
+functionsDirectoryOrigin = "default"
+redirectsOrigin = "config"
+plugins = []
+headers = []
+
+[build]
+publish = "C:\\Users\\DELL\\Documents\\梦省课题\\halo-bridge\\public"
+publishOrigin = "ui"
+commandOrigin = "config"
+command = "pip install -r requirements.txt"
+functions = "C:\\Users\\DELL\\Documents\\梦省课题\\halo-bridge\\netlify\\functions"
+
+[build.environment]
+
+[build.processing]
+
+[build.processing.css]
+
+[build.processing.html]
+
+[build.processing.images]
+
+[build.processing.js]
+
+[build.services]
+
+[functions]
+
+[functions.halo]
+runtime = "python"
+included_files = ["config.yaml", "server/**", "bridge/**", "requirements.txt"]
+
+[functions."*"]
+node_bundler = "none"
+
+[[redirects]]
+from = "/*"
+to = "/.netlify/functions/halo"
+status = 200.0
+force = false
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]

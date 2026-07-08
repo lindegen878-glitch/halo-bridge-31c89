@@ -1,0 +1,72 @@
+﻿# HALO Bridge 配置文件
+# Halliday 眼镜桥接方案 — 接入国产翻译 / LLM API
+
+server:
+  host: "0.0.0.0"
+  port: 8100
+  # 是否为调试模式
+  debug: false
+  # API 访问密钥（为空则不验证，生产环境务必设置）
+  api_key: ""
+
+# HALO 协议适配
+halo:
+  # 眼镜端请求的超时时间（秒）
+  request_timeout: 30
+  # 对话历史最大保留条数
+  max_history: 20
+  # 默认源语言 / 目标语言
+  default_source_lang: "auto"
+  default_target_lang: "zh"
+
+# 翻译服务路由
+# adapter: 使用的翻译引擎，可选 baidu / tencent / alicloud
+translation:
+  default_adapter: baidu
+  baidu:
+    appid: ""
+    secret_key: ""
+    # 可选: 自定义 endpoint（国际站用 https://api.fanyi.baidu.com）
+    endpoint: "https://fanyi-api.baidu.com/api/trans/vip/translate"
+  tencent:
+    secret_id: ""
+    secret_key: ""
+    region: "ap-guangzhou"
+    endpoint: "https://tmt.tencentcloudapi.com"
+  alicloud:
+    access_key_id: ""
+    access_key_secret: ""
+    endpoint: "https://mt.cn-hangzhou.aliyuncs.com"
+
+# 大模型服务路由
+# adapter: 使用的 LLM，可选 deepseek / zhipu / qwen
+llm:
+  default_adapter: deepseek
+  deepseek:
+    api_key: ""
+    endpoint: "https://api.deepseek.com/v1"
+    model: "deepseek-chat"
+    # 系统提示词（眼镜场景优化）
+    system_prompt: "你是 Halliday 智能眼镜的 AI 助手 HALO。请用简洁、口语化的中文回答，每次回复控制在 2-3 句话以内，适合语音播报。"
+    max_tokens: 512
+    temperature: 0.7
+  zhipu:
+    api_key: ""
+    endpoint: "https://open.bigmodel.cn/api/paas/v4"
+    model: "glm-4-flash"
+    system_prompt: "你是 Halliday 智能眼镜的 AI 助手 HALO。请用简洁、口语化的中文回答，每次回复控制在 2-3 句话以内，适合语音播报。"
+    max_tokens: 512
+    temperature: 0.7
+  qwen:
+    api_key: ""
+    endpoint: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    model: "qwen-turbo"
+    system_prompt: "你是 Halliday 智能眼镜的 AI 助手 HALO。请用简洁、口语化的中文回答，每次回复控制在 2-3 句话以内，适合语音播报。"
+    max_tokens: 512
+    temperature: 0.7
+
+# 透明代理模式：将未知请求转发到 Halliday 官方服务器
+# 开启后，未匹配的路由会原样转发
+transparent_proxy:
+  enabled: false
+  upstream: "https://api.halliday.ai"

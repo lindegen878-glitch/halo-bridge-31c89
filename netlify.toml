@@ -1,0 +1,14 @@
+[build]
+  command = "pip install -r requirements.txt"
+
+[functions]
+  node_bundler = "none"
+
+  [functions."halo"]
+    runtime = "python"
+    included_files = ["config.yaml", "server/**", "bridge/**", "requirements.txt"]
+
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/halo"
+  status = 200
